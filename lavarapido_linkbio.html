@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lava Rápido Montemor 485 | Agendamento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #ff1a1a;
+            --dark: #0a0a0a;
+            --card: #161616;
+            --text: #ffffff;
+            --text-secondary: #a0a0a0;
+            --success: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 26, 26, 0.1) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .profile-img-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(0, 212, 255, 0.6); }
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--primary);
+            color: var(--dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            border: 3px solid var(--dark);
+        }
+
+        .profile h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, var(--primary), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .location {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .location i {
+            color: var(--secondary);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            color: var(--success);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(37, 211, 102, 0.2); }
+            to { box-shadow: 0 0 20px rgba(37, 211, 102, 0.4); }
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .info-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .info-card .label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .info-card .value {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 24px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(220, 39, 67, 0.3);
+        }
+
+        .btn-instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(220, 39, 67, 0.4);
+        }
+
+        .btn-icon {
+            font-size: 1.4rem;
+        }
+
+        .section {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            background: rgba(0, 212, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .service-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .service-info p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .schedule-form {
+            display: none;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        .schedule-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), #0099cc);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .profile h1 { font-size: 1.5rem; }
+            .info-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <div class="profile">
+            <div class="profile-img-wrapper">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADIAMgDASIAAhEBAxEB/8QAHAABAAEFAQEAAAAAAAAAAAAAAAIBAwQGBwgF/8QAORAAAQMDAgQEBAQFAwUAAAAAAQACAwQFEQYhBxIxQRNRYXEIFCKRFTJCgSMzUqGxFiViQ0TBwuH/xAAbAQADAQEBAQEAAAAAAAAAAAAAAQIDBAUGB//EADERAAICAQMDAgMGBwEAAAAAAAABAhEDBAUxEiFBBhNRYXEHFCMykdEVIjNCgaHB4f/aAAwDAQACEQMRAD8A8hIiIAIiIAIiIAIrjYydzspgAdAqURWWxG4+ikIx3yVNFXShWUDWjsFUADoMIiYgh36oiAKFrfIKJjb2yFNEqQWWjGR03UDt1WQhAIwQk4jsx0Vx0f8AT9lbO3VS1RVhERIAiIgAiIgAiIgAiKrWlxwEAGtLjsrzWhvujQAMBVVpUS2ERW3Ssb3yfRMRcRY7p3HoAFEyPP6il1IdGUiw8nzP3Tmd/UfujqCjMRYolkH6vuptnP6m59kdSCi+iiyRruh38lJUIIiIAKjmhw3VUQBZc0t69FFZBAIwVZe0tPooaopMiiIpGEREAEREAVaOY4V5oAGAjG8o9VVWlRLYUZHtZ16+SjLJy7Dr/hY5JJyd0NgkSfI5/U7eSgiKCgiIgAiIgAiIgArscrm7HcK0iLAzGuDhlpyqrEa4tOQVkxvDxkfuFadktEkRFQghAIwURAFl7eU+iir7hzDCskYOCs2qKTKIiJDCuRNycnsravtGAAqihMqoTP5G7dT0UyQASegWI9xc4kpt0JIoqIigod8f+Vkx0NY+kNZHSVD6dpwZRGSwH3xhRipqqSnkqYqeZ8MRAfK2MljM9MnoF674Tax0ncuAdXa4KaEPtFreyuonta0PeQfryfzcxxv6LTHBTdN0ebuWvlo8anCPV3Sfys8fcuxIyfM9lcpaeoqpfBpYZZpCMhsbS52PYL01wX4G3W+aEmj1FcY7Za7pJHVCmZAwzkNH0kvdu0Edgtko+Al70DqWC/cPNS0z3SMdTzfPxB/Ix4+ojHstVpZtHNPfdLByTlx+h49ILfpIILTuupcDOEc3EyG7VZvUdtp6DlYP4fiPfK4Ejbs3Y5K6Bevh2vsVbJTUVTbLo26OzLcKhhjfQuB5i4NGxDuiro/gXxB03rD5a26pNutk8WaivpHEcwzjk5D+ryJTWlmn3Rhm9QaSeF+1mSlXY8+6mtM9iv8AXWepdG+WjndC50Zy08pxkL5q9nXD4W9G3S3yig1Hc2Xd4LvFqSHB7/Mj1K4hw9tdp4Z8cvwziPSQPhoudjXSx88QkI/hyEd2qMmFxlXB26fdMObC5431NLx5OQkEHGFRdQ+JK86QvevhV6QZT+D8uG1UsEYZHLLk7tA9MBcv3WUo9Lo7tNmebFHI41fh8hSY4tdkKKKTczGODmghVWNA/ldg9CslaJ2Q+wRETAKErdub7qaHcYSasEY6KpGCQizLJRDLvZXVCIfTnzU1pHgllmpdsGj3KsKUh5nkqKh92NBSiY+SRscTHPe44a1oyST0ACotr4Q3KKz8SrFcZrfJcWw1bD8sxvM5+dth3O+f2QlbSIyycIOXwN00C7iNR2d3C6m08aaLU0wLZKymLXNBA53AnsAM+i7VY/hv0ha6WOOruVyqqxvKZZWS8sbyDkjlHVu3ddqrK+CXwrlWMihbTNc+J0zQ00+W4O/bY7rkHHDivLpq00DdHVFsuddVVHhPxIJDHgbfSD3PderHFjwrqys/O8+66zdMqw7fFpt934/U2TXnE3SOhbpQ2i6yVDZp2NLY6eIv8FnQF3kNlbuXFnStHdKGgp31dwjrAC+opYHOigHYvOM/sFzSpFklo26/4nyRSVtZG2OkpIctD+XYBrepGfPZa+NQaevGoI7NUXWbTYfI2KOGnbkjI253g8oP3UT1ObnHXfiz0dL6U22PbVubkvzdNVf/AIdi1VxfsdlrIKajtd4vLZBmSejpzyRDPm4DJ9Fq3E/jRdrZW0MOjLBLdInRtlqJ5aeQAZ/6YHn1ytT1hoiwWh1O2p4uVVD4oOPHf4nMR5cnQD1WdUaYslr0h+K1HFO7yxxx87ZKeVjvE8g1h3Kylk1zX9v6noaf0/6axOMmsj+qXc61p3idpirslDcK65QWiqkjDpaao5muif3BJC+jqHSuiNb1L73cLRb7q6qhbH8zkOy0D9Lh0914/vt0vQpJ6qgv0l5tkD2NnZWUojkZzHbmYeoPTI7roEtx1npDQ1o1Vo+ua21VknNLRRjxYXubs4NJ3GR26ox653WaJzav0jCCb2zNJN96fb/Co2A/DDdKqiudvg1HaaG2TVpqKKKSHnnxjDQX9QPRcKvfCnWdv4gT6Jitb626Rs8VjYSOV8f9YJ2wvbNBq7T08NNFPebbDWSRsL6c1LOZji0Hl69d1z7jRpfXz9VN1/om5wRVlDbjAYC3MksYJc4b7H29Frl0sHHqgzh2/wBQ6mOb2NTHpddm+GzxpcaOpt9fPQ1sLoKiB5ZLG4YLXDqCrCy73XVtzutTcLjK+WrqJHPme7q5xO6xF5rPvIW4pvkosqF3MwHv0KxVepjhxHmiPI2X0RFoSEREAW5huCilIMsKLOXJSKsGGBHnDCfRVAwMKE38pyvwSYqIizLKjc9V274f6TR9i1rojUNXqOnrKytqpIamg8L6qQkcrHH9yFxBdN+Ga7WKy8V6Grvzo2QujfHBI9uWsldgNPp3GfVaYe80mcO5WtNOSt0n2Xk9icWNK1OpdOz2imun4fI2dkrZnN5o3cpzyvHdpXnKbSmpbxEyWS5WmUtlmipZaendktaeR0oPkTkAe5W08fKPWdZxHpqb5+oZYKmicKWGOYtY5zR9TXgbnc59ltuibQ+zWG12avrRSV0NNVGimpml7ZqeL6pObIw3BJxvkrDd8vXPoiv5kdP2e7e9NpnqM2T8HJwvn82cduug9ba6mkldHBJLbg2lw3LAzlGA0NJwOmViUHCY0VeaDUz6uKpdH4rAwgA4O+/ddoqdUUmjniuq75RxNvUUdSw1UDm+I0DZ4wNj5r5d/wBV2jUrKeojv2n3y0z8tdHU8rwD1GDhePlz55R5dn6To9q2vHntqLj9TX9OcD9H3qZsH4jdYpHdzURn+xGV9i6cF9N6KBlpLlepKmaPlZN4bD4Q/wCJIw0/stv0dcqrkk+Sv2m5BFGX+EZW+IQOuCF8C/6pjuTXMdWUUDnf1VmR9icDdZLVZow5dnStn0GXVdlH21ycyu/D3Verg+mttdUXGjpZizxaotLwe4D8Akeh6LYqi3astukqXhrHQUFGBIK58+HPOGnd3UhuehwtqtWvbHpm0RUDdQaci5cuc0TGRxd3Jx3JX2rHWt1Rc6e+Ul7Y59xmjt8MlNTHlLsEhg5ug2yStYZ9Q41fJx5ds2xZXkpKK79mceotKanqbjR6Tbc7LQ01dHKRJLEQWOH52ZO5dg5G69I2mcUugJYrTdqO8V1uoTTsmdIOR8zGYy8jPKuQcVbENQWy21dscJqFtRMfHmy2WWdrxHIOXALcdvML7HwoaZitGkrrXfOOfPXVj4TG8ExxeE4tGfPOd/Re7tGXs8TXeu5+W/aHo7WPWqd4k0oprz57nmLWkGjmWO01Flrq+ovcniG7RTMAjjfn9Bx0+61I4yVsvFK1XGy8QL1brtBDDVsq3ueyEYjw48wLf+JBGFrKJ/mOrTf007uwpRnEjT6qKqNjlSbmYiItSAiIgARkYRESoAoT/wAoqY3GVGQZjcPRDAxERFmWF9PStxZZ9S226yQNnZR1Mc7o3dHBrgSP7L5iqDg5wf2KabTtEzgpxcXwz2hxJr7ddrDp/iNTR1MdO6J0WJdiGSj6cjp+YAZ9Vi2y+26rsXhwvuEdPVxkVtMyrIZzEYcAOrc+i88U+v8AU160ZSaHqJY5rfRytmjw3Ejg07MJ7geS6Pdvxi46To5dHaPutNcjUF09THK3w5oeXAb4ZOQ4HuvP3Ne7m68bptdz6D0S1t23PTaqHVGMn01zT/Y3e/W7S1/tUdBBcamgmp42wwGSQTNiaOgGey1Cp4T3+QF9HftP17MbeNSgOK0q5Ud6aQ6aqqrdUj+fDUQOc4O9huvnOuN9pJGt/GqT2k8WP/IXHjxZfij6PW6vTRlThJLxXwNpr+HGqaUkOsVoqP8AlAXtJ+yybXwt1VWkcttsFEO5ma5+FjaV19qK0VJmZDYq13huYPEuJbgkYzuQvl3bVmoawkzT2SncdiWVrj/glae1m8pHN992+mup2dFoeDz6cNkveuLJRRNI5o6OiBeR3AJW7VUugKGmpaK2itrZaaVtQx7q0xlsjejw1nRecIZL3Vvx+NUwGerIJZf/AFX27dadXVDTBpunuN4uRGXOp4sNYPM56fuUpRyPhqy9Jl0z6pZFJxXPg69rjV1uZFHXVjqqSte7kbJNUGRscI3cWjYAkr72nrm7QPA46jkt8lY53PXyQMeGkCV5I38gCFx7X9LU0+h6WhuGkrjR3eamENXWT1LZfEm5skgNOGNwtL1Vxc1FctAU2hA2KGipo2wTTNOZJ2sOwJ7BehtP4Upym7fB8j66xfxTDp8GnhWLqtp8mn671JWau1VXagrw1s9XJzFrejQNgB7ABfDVT191RdLbbs8/HCOOKhFdkERSYMvA9UizLREWpAREQAREQBRn5R7KqhEfpx5KaS4BmG4YcR5Kiu1DcP5vNWlDLQRFUAuOB3/skBKCaSCVssLy14OxB6LdbXxT1jQW+OhZdZ300TuZjHO/KfQr6XE3hNW6JvWmLXJdoK1+oaWGeNzYy0ReI4AA+eMromo/hWr7NZrpV/67sdTU2qNktXSsjdzRtcRgu7jY59cLOeKM+UdGDV5tO7xyo06x8VKy8VRj1VdpWjYQ8luZUE+mS4ELt9k0pR1OnG3i53uGgo3D/vqE05x5lrnLlc/w4X6m4gXLTMWo6D/b7MLx8/4TxGWHOB5g7dVtd3+HPV96szay8cTqC4XBts/EIqKV0j3+EG5GM/p7ZTjpsHmJnqNx3aTXsahxXnsmXqi7cD7ZJUw3O52S6TSRmMO/DXPEZP6gR1Kx7JVcH5Ix8hqy1Urh2fbXR/clc14NcHn8Q7FqC8S6mt9ipbI5nzElVGXNAcDvkdAMLfR8Jt5hkqZqzXdgprdDTxVHzjmycjmyZx1Gw2/um8WHjoX+yIarcINzWofU/NR/Yy9RXjQVDFlnEK2SOA2ZDbXzk+n5sLn164w3eipZLfp++VclG84cPk2UzSPZhJP7rerh8JVxoIKytrtf2OkoacRuFVLG8RuD+m4G2+B+6yLV8HmoqusrKabWNnYad0YY5lPI5sge3mB3Ch4MS/LGjox7huHOXO5fWv8AiOFag4gapvlJHSVlyqHU8QwxmdmharuTkkkk9zuV6RHwlX6avo2UOs7DXUk1Y6knngDyad4aTgtI65GMeq1firwKj0XoCbV9FrS232mguAoJo6aFzS2XJBGT3BCcYKPBGbUZMzubs4qiqd98Y9FRaGIVynGZM+W6trIp24bzeaa5Ey6iItCQiIgAdhlFGQ4YUUt0NIhEcOx5q6scbHKyAcjIRFgyMjedhHfssVZisVDN+cD3RJAi0AqsxzgE4yQM/uo4BWeyOh/BppXyP+eMrWxsB25cZJKzbo0jByZ6/wCIln0Rru9aG1Izibpqh/BKKljlpJ5SXPLCHEZHTyX1dc8UtA3eDi7bKN9mpKp9rZFDdI6kl90d4f0gDplp22XjKso7XDTW98Na2SSXAqmY/JuOn7FX71RWKnqaWO317p43yO8Z39DMjGPXGVPWjf7rOm7Xb5/E9g3ridomf4e5L7Hf6EarrdNRWmSnD/43MCGnI9NyvsRcVeHY1mbOJbL4kOkRA2+fNYJPhgGnx067rw0+lpHUtbJFUN54psRhzsF7Mnf1UKyO3toKSSne81D+YzsduGkbbe6dmbwyStnoX4Yta6J0tw84hQ6umpqimrZIQ23vk5X1bMuDg37rtGveMvDePRmoWU7rDfqGGnoqeltxq3A1DO4Pccme3kvCVBDSSW+skmlInjDfBYXYznOT64229VenpbcLBDUtrAbg6X64h0DOxHqixxwSkrX1Pe3Evi3wuh4b109TVWu+slp6X/aKarAeSAPpB8mn/CtcIviB0dqWCtud1q6DTT5K6GGKlqaoF5jZHjmz5LwdqCntdO6lNrqDMHQh0ud+V/cD0V+zUdlntc0tbWugqIyeSP8Ar2z/APEOVK2VHTSlkcE1Z7k0hrDh3o2qbRv1/Y61911PNccwP+mGNzHbPJ6dhn1XLePdx0vbeAd2sNv1fZ7zWV2qX3CKOilLi2N7nOwR5heZoKW2vsU9RLV8lY148OHs5nc++f8ACk+ktgNr5akBk7R80cgmPf8AspU0w+7yrlHyUWde4qGCsDbfUPni5AeZwwc9wsJWjKcHCTiyrGlzgAssAAYCtws5G5PUq4tEqMmwiIqEEREAW5j0CKDjlxKLN9y0UVyI/p+ytoNjlCdAzIQ79VRrg4ZVVoQY00Zacjp/hQ2zsTjusxWJISN2dPJQ4+RplrPlkY6YQk9ep9VRFFFDHTKbdgiIodjthAT7eSIihA5JyT91X2VEToLK5J6n90OT3/sqKoBJwBkooCh6lX4Y8fU7r2CrFEG7u3KuqoxolsIiKxBERABQlOBjzUyQBkqw45JKmTGkUREUFBERAEmO5TnsrwIIyFjqTHFp9FSdCaLyICCMhFZJF8bX9dj5qy6Fw6bhZCJNJhZhkEdRhUWaQD1GVExsP6Qp6R2YiLJ8GP1+6CFnkfujpY7MZVa1zugJWUI2Do0KSOkVlhkJ/UceyvNa1ow0YVUVJUKwiImAREQARFakfnYdEm6BIpI7mO3RRRFmWEREAEREAEREASa4t9lda4OGysKoJByCmnQmi+ig2Qfq+6mN+itOyQiImAREQAREQAREQAREQAQkAZKg6QDpurZJPUqXIaRV7y7bsooigoIiIAIiIAIiIAIiIAIiIAKoJHQoiAJiQ9wpB7T3wiKlJiokCD0OURFSJCIiYA7dVEvaO6IpboaREyeQ+6gST1KIptjooiIkMIiIAIiIAIiIA//Z" alt="Lava Rápido Montemor" class="profile-img">
+                <div class="verified-badge"><i class="fas fa-check"></i></div>
+            </div>
+            <h1>LAVA RÁPIDO MONTEMOR</h1>
+            <p class="subtitle">Family Car Wash • Estética Automotiva</p>
+
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Av. Rodrigues Montemor, 485 - Jabaquara, SP</span>
+            </div>
+
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>Aberto agora • Seg a Sáb</span>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="far fa-clock"></i>
+                <div class="label">Horário</div>
+                <div class="value">08h às 17h</div>
+            </div>
+            <div class="info-card">
+                <i class="fab fa-whatsapp"></i>
+                <div class="label">Contato</div>
+                <div class="value">(11) 91461-5776</div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="#" class="btn btn-whatsapp" onclick="toggleSchedule(event)">
+                <i class="fab fa-whatsapp btn-icon"></i>
+                <span>Agendar pelo WhatsApp</span>
+            </a>
+
+            <a href="https://www.instagram.com/lavarapido_montemor485" target="_blank" class="btn btn-instagram">
+                <i class="fab fa-instagram btn-icon"></i>
+                <span>Ver no Instagram</span>
+            </a>
+        </div>
+
+        <div class="section schedule-form" id="scheduleForm">
+            <div class="section-title">
+                <i class="fas fa-calendar-check"></i>
+                Agendamento Rápido
+            </div>
+            <form onsubmit="sendWhatsApp(event)">
+                <div class="form-group">
+                    <label>Seu nome</label>
+                    <input type="text" id="name" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário</label>
+                        <select id="time" required>
+                            <option value="">Selecione</option>
+                            <option value="08:00">08:00</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Serviço desejado</label>
+                    <select id="service" required>
+                        <option value="">Selecione o serviço</option>
+                        <option value="Lavagem Simples">Lavagem Simples</option>
+                        <option value="Lavagem Completa">Lavagem Completa</option>
+                        <option value="Lavagem + Aspiração">Lavagem + Aspiração</option>
+                        <option value="Polimento">Polimento</option>
+                        <option value="Higienização Interna">Higienização Interna</option>
+                        <option value="Cristalização">Cristalização</option>
+                        <option value="Outro">Outro (especificar)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Observações (opcional)</label>
+                    <input type="text" id="notes" placeholder="Tipo de veículo, preferências...">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fab fa-whatsapp"></i> Confirmar Agendamento
+                </button>
+            </form>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-car-wash"></i>
+                Nossos Serviços
+            </div>
+            <div class="services-list">
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-car"></i></div>
+                    <div class="service-info">
+                        <h4>Lavagem Completa</h4>
+                        <p>Externa + interna com produtos premium</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-spray-can"></i></div>
+                    <div class="service-info">
+                        <h4>Polimento & Cristalização</h4>
+                        <p>Proteção e brilho duradouro para a pintura</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-wind"></i></div>
+                    <div class="service-info">
+                        <h4>Higienização Interna</h4>
+                        <p>Limpeza profunda de estofados e ar-condicionado</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"><i class="fas fa-motorcycle"></i></div>
+                    <div class="service-info">
+                        <h4>Motos</h4>
+                        <p>Lavagem especializada para motocicletas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Lava Rápido Montemor 485</p>
+            <p style="margin-top: 5px;">Jabaquara • Zona Sul • São Paulo</p>
+        </div>
+    </div>
+
+    <script>
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        function toggleSchedule(e) {
+            e.preventDefault();
+            const form = document.getElementById('scheduleForm');
+            form.classList.toggle('active');
+            if (form.classList.contains('active')) {
+                form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+        function sendWhatsApp(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const service = document.getElementById('service').value;
+            const notes = document.getElementById('notes').value;
+
+            const dateFormatted = new Date(date).toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+
+            let message = `Olá! Gostaria de agendar um horário na Lava Rápido Montemor.\n\n`;
+            message += `*Nome:* ${name}\n`;
+            message += `*Data:* ${dateFormatted}\n`;
+            message += `*Horário:* ${time}\n`;
+            message += `*Serviço:* ${service}\n`;
+            if (notes) message += `*Observações:* ${notes}\n`;
+            message += `\nAguardo confirmação. Obrigado!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/5511914615776?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function checkStatus() {
+            const now = new Date();
+            const hour = now.getHours();
+            const day = now.getDay();
+
+            const isOpen = day >= 1 && day <= 6 && hour >= 8 && hour < 17;
+            const badge = document.querySelector('.status-badge span:last-child');
+
+            if (!isOpen) {
+                badge.textContent = 'Fechado agora • Abre Seg 08h';
+                document.querySelector('.status-dot').style.background = '#ff4444';
+                document.querySelector('.status-badge').style.borderColor = 'rgba(255, 68, 68, 0.3)';
+                document.querySelector('.status-badge').style.color = '#ff4444';
+            }
+        }
+        checkStatus();
+    </script>
+</body>
+</html>
